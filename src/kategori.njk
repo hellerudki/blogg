@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: kategorier
+  size: 1
+  alias: k
+permalink: "/kategori/{{ k.slug }}/"
+eleventyComputed:
+  title: "{{ k.navn }}"
+  beskrivelse: "{{ k.beskrivelse }}"
+---
+<header class="rad sidetopp">
+  <div class="kol2">
+    <span class="kategorimerke" style="--fane: {{ k.farge }}">Kategori</span>
+    <h1 class="sidetittel">{{ k.navn }}</h1>
+    <p class="sidetopp__ingress">{{ k.beskrivelse }}</p>
+  </div>
+</header>
+{%- set aktiv = k.slug %}
+{% include "innhold.njk" %}

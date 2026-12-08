@@ -1,0 +1,33 @@
+<header class="omslag{% if erForside %} omslag--stort{% endif %}">
+  <div class="omslag__indre">
+    <div class="topp">
+      <a class="logo" href="/"{% if erForside %} aria-current="page"{% endif %}>
+        <span class="logo__navn">KI-gruppa</span>
+        <span class="logo__skole">Hellerud videregående skole</span>
+      </a>
+      <nav class="meny" aria-label="Hovedmeny">
+        <ul>
+          <li><a href="/#innhold">Innlegg</a></li>
+          <li><a href="/hefter/"{% if navAktiv == "hefter" %} aria-current="page"{% endif %}>Hefter</a></li>
+          <li><a href="/om/"{% if navAktiv == "om" %} aria-current="page"{% endif %}>Om oss</a></li>
+        </ul>
+      </nav>
+    </div>
+    {%- if erForside %}
+    <div class="omslag__midt">
+      <div class="etikett">
+        <h1 class="etikett__tittel">{{ site.tittel }}</h1>
+        <dl>
+          <dt>Navn</dt>
+          <dd>{{ site.etikett.navn }}</dd>
+          <dt>Fag</dt>
+          <dd>{{ site.etikett.fag }}</dd>
+          <dt>Skole</dt>
+          <dd>{{ site.etikett.skole }}</dd>
+        </dl>
+      </div>
+      <p class="omslag__intro">{{ site.intro }}</p>
+    </div>
+    {%- endif %}
+  </div>
+</header>

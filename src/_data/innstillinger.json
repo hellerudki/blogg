@@ -1,0 +1,10 @@
+{
+  "tittel": "KI-gruppas blogg",
+  "beskrivelse": "Lærere ved Hellerud videregående skole prøver ut kunstig intelligens i undervisningen og skriver om hva de lærer.",
+  "intro": "Vi er lærere som prøver ut kunstig intelligens i undervisningen, og skriver ned hva vi lærer underveis.",
+  "etikett": {
+    "navn": "KI-gruppa",
+    "fag": "KI i undervisningen",
+    "skole": "Hellerud vgs"
+  }
+}

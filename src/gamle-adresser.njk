@@ -1,0 +1,22 @@
+---
+pagination:
+  data: gamleAdresser
+  size: 1
+  alias: a
+permalink: "{{ a.fra }}"
+eleventyExcludeFromCollections: true
+---
+{#- De gamle adressene (post1.html osv.) sender leseren videre til den nye adressen. -#}
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Innlegget har flyttet</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ a.til }}">
+<link rel="canonical" href="{{ a.til }}">
+</head>
+<body>
+<p>Innlegget har fått ny adresse: <a href="{{ a.til }}">gå til innlegget</a>.</p>
+</body>
+</html>

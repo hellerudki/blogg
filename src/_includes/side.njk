@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+<article>
+  <header class="rad sidetopp">
+    <div class="kol2">
+      <h1 class="sidetittel">{{ title }}</h1>
+      {%- if ingress %}
+      <p class="sidetopp__ingress">{{ ingress }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <div class="rad">
+    <div class="tekst kol2">
+{{ content | kladdebok | safe }}
+    </div>
+  </div>
+</article>

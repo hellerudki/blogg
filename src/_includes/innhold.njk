@@ -1,0 +1,45 @@
+{#- Innholdsfortegnelsen med fanearkene. Sett variabelen «aktiv» til «alle» eller en kategori. -#}
+<section class="innhold" id="innhold" aria-labelledby="innhold-tittel">
+  <div class="rad rad--faner">
+    <div class="marg"><h2 class="marg-overskrift" id="innhold-tittel">Innhold</h2></div>
+    <nav class="faner kol2" aria-label="Velg kategori">
+      <a class="fane" href="/#innhold" style="--fane: #ffffff"{% if aktiv == "alle" %} aria-current="page"{% endif %}>Alle</a>
+      {%- for k in kategorier %}
+      <a class="fane" href="/kategori/{{ k.slug }}/" style="--fane: {{ k.farge }}"{% if aktiv == k.slug %} aria-current="page"{% endif %}>{{ k.navn }}</a>
+      {%- endfor %}
+    </nav>
+    <script>
+      (function () {
+        // På mobil ligger fanene på én rad: vis den aktive fanen midt i raden.
+        var aktiv = document.querySelector('.faner [aria-current="page"]');
+        if (!aktiv) return;
+        var rad = aktiv.parentElement;
+        if (rad.scrollWidth > rad.clientWidth) {
+          rad.scrollLeft = aktiv.offsetLeft - rad.offsetLeft - (rad.clientWidth - aktiv.offsetWidth) / 2;
+        }
+      })();
+    </script>
+  </div>
+  {%- set liste = collections.innlegg | iKategori(aktiv) %}
+  {%- for gruppe in liste | grupperSkolear %}
+  <h3 class="rad skolear"><span class="kol2">Skoleåret {{ gruppe.navn }}</span></h3>
+  <ol class="toc">
+    {%- for p in gruppe.innlegg %}
+    {%- set k = p.data.kategori | kategori %}
+    <li class="rad toc__rad">
+      <time class="marg" datetime="{{ p.date | datoIso }}">{{ p.date | datoKort }}</time>
+      <div class="kol2">
+        <div class="toc__linje">
+          <a href="{{ p.url }}"{% if p.data.lang and p.data.lang != "nb" %} lang="{{ p.data.lang }}"{% endif %}>{{ p.data.title }}</a>
+          <span class="toc__prikker" aria-hidden="true"></span>
+          <span class="toc__tid">{{ p.data.lesetidMin }} min</span>
+        </div>
+        <div class="toc__kategori"><span class="fanemerke" style="--fane: {{ k.farge }}" aria-hidden="true"></span>{{ k.navn }}</div>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <p class="rad tom-liste"><span class="kol2">Det er ingen innlegg i denne kategorien ennå.</span></p>
+  {%- endfor %}
+</section>

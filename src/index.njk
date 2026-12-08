@@ -1,0 +1,42 @@
+---
+layout: base.njk
+erForside: true
+permalink: /
+---
+{%- set siste = collections.innlegg[0] %}
+{%- if siste %}
+<section class="rad siste" aria-labelledby="siste-tittel">
+  <div class="marg">
+    <time datetime="{{ siste.date | datoIso }}">{{ siste.date | datoKort }}</time>
+    {%- if siste.data.forfatter %}
+    <span class="dempet">{{ siste.data.forfatter }}</span>
+    {%- endif %}
+  </div>
+  <div class="kol2"{% if siste.data.lang and siste.data.lang != "nb" %} lang="{{ siste.data.lang }}"{% endif %}>
+    <h2 class="siste__tittel" id="siste-tittel"><a class="tusj tusj--strek" href="{{ siste.url }}">{{ siste.data.title }}</a></h2>
+    <p class="siste__ingress">{{ siste.data.summary }}</p>
+    <p class="siste__lenke" lang="nb"><a href="{{ siste.url }}">Les hele innlegget</a><span class="dempet">, {{ siste.data.lesetidMin }} {{ "minutt" if siste.data.lesetidMin == 1 else "minutter" }}</span></p>
+  </div>
+</section>
+{%- endif %}
+
+{%- set aktiv = "alle" %}
+{% include "innhold.njk" %}
+
+<section class="rad seksjon" id="hefter" aria-labelledby="hefter-tittel">
+  <div class="marg"><h2 class="marg-overskrift" id="hefter-tittel">Hefter</h2></div>
+  <div class="kol2">
+    {% include "hefteliste.njk" %}
+  </div>
+</section>
+
+{%- set om = collections.omOss[0] %}
+{%- if om %}
+<section class="rad seksjon" id="om" aria-labelledby="om-tittel">
+  <div class="marg"><h2 class="marg-overskrift" id="om-tittel">Om oss</h2></div>
+  <div class="kol2 tekst">
+    <p>{{ om.data.ingress }}</p>
+    <p><a href="/om/">Les mer om KI-gruppa</a></p>
+  </div>
+</section>
+{%- endif %}

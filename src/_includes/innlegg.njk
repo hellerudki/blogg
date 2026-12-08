@@ -1,0 +1,49 @@
+---
+layout: base.njk
+erInnlegg: true
+---
+{%- set kat = kategori | kategori %}
+{%- set nyere = collections.innlegg | getPreviousCollectionItem(page) %}
+{%- set eldre = collections.innlegg | getNextCollectionItem(page) %}
+<article class="innlegg"{% if lang and lang != "nb" %} lang="{{ lang }}"{% endif %}>
+  <header class="rad sidetopp">
+    <div class="marg">
+      <time datetime="{{ page.date | datoIso }}">{{ page.date | datoKort }}</time>
+      {%- if forfatter %}
+      <span class="dempet">{{ forfatter }}</span>
+      {%- endif %}
+      <span class="dempet">{{ lesetidMin }} min</span>
+    </div>
+    <div class="kol2">
+      <a class="kategorimerke" href="/kategori/{{ kat.slug }}/" style="--fane: {{ kat.farge }}" lang="nb">{{ kat.navn }}</a>
+      <h1 class="sidetittel">{{ title }}</h1>
+    </div>
+  </header>
+  <div class="rad">
+    <div class="tekst kol2">
+{{ content | kladdebok | safe }}
+    </div>
+  </div>
+</article>
+{%- if nyere or eldre %}
+<nav class="blaing" aria-label="Flere innlegg">
+  {%- if nyere %}
+  <div class="rad">
+    <div class="marg">Nyere innlegg</div>
+    <div class="kol2">
+      <a href="{{ nyere.url }}"{% if nyere.data.lang and nyere.data.lang != "nb" %} lang="{{ nyere.data.lang }}"{% endif %}>{{ nyere.data.title }}</a>
+      <div class="blaing__info">{{ nyere.date | datoLang }}, {{ (nyere.data.kategori | kategori).navn }}</div>
+    </div>
+  </div>
+  {%- endif %}
+  {%- if eldre %}
+  <div class="rad">
+    <div class="marg">Eldre innlegg</div>
+    <div class="kol2">
+      <a href="{{ eldre.url }}"{% if eldre.data.lang and eldre.data.lang != "nb" %} lang="{{ eldre.data.lang }}"{% endif %}>{{ eldre.data.title }}</a>
+      <div class="blaing__info">{{ eldre.date | datoLang }}, {{ (eldre.data.kategori | kategori).navn }}</div>
+    </div>
+  </div>
+  {%- endif %}
+</nav>
+{%- endif %}

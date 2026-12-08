@@ -1,0 +1,11 @@
+<ul class="hefter">
+  {%- for h in collections.hefter %}
+  <li class="hefte">
+    <span class="hefte__ikon" style="--hefte: {{ h.data.farge or '#2b4c9b' }}" aria-hidden="true"></span>
+    <div>
+      <a class="hefte__tittel" href="{{ h.data.fil }}">{{ h.data.title }}</a>
+      <p class="hefte__info">{{ h.data.beskrivelse }}{% if h.data.sider %} PDF, {{ h.data.sider }} sider.{% else %} PDF.{% endif %}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
