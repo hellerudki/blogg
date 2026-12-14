@@ -1,0 +1,177 @@
+# Oppsett for Pages CMS – nettredaktøren for bloggen.
+# Gå til https://app.pagescms.org, logg inn med GitHub og velg dette repoet.
+# Alt du lagrer der blir en endring i repoet, og bloggen publiseres på nytt
+# automatisk etter et minutt eller to.
+
+media:
+  - name: bilder
+    label: Bilder
+    input: src/bilder
+    output: /bilder
+    categories: [image]
+  - name: filer
+    label: PDF-filer
+    input: src/filer
+    output: /filer
+    categories: [document]
+
+content:
+  - name: innlegg
+    label: Innlegg
+    type: collection
+    path: src/innlegg
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [innlegg.11tydata.js]
+    view:
+      fields: [title, date, kategori, utkast]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Tittel
+        type: string
+        required: true
+      - name: date
+        label: Publiseringsdato
+        type: date
+        required: true
+      - name: forfatter
+        label: Skrevet av
+        type: string
+        description: Navnet ditt, slik det skal stå i margen. Kan stå tomt.
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - { value: fra-klasserommet, label: Fra klasserommet }
+            - { value: refleksjon, label: Refleksjon }
+            - { value: slik-virker-ki, label: Slik virker KI }
+            - { value: fra-gruppa, label: Fra gruppa }
+      - name: ingress
+        label: Ingress
+        type: text
+        description: En eller to setninger som vises på forsiden og når innlegget deles. Står feltet tomt, brukes første avsnitt.
+      - name: lang
+        label: Målform
+        type: select
+        default: nb
+        options:
+          values:
+            - { value: nb, label: Bokmål }
+            - { value: nn, label: Nynorsk }
+      - name: utkast
+        label: Utkast (blir ikke publisert ennå)
+        type: boolean
+        default: false
+      - name: body
+        label: Tekst
+        type: rich-text
+        options:
+          media: bilder
+          switcher: true
+
+  - name: hefter
+    label: Hefter
+    type: collection
+    path: src/hefter
+    filename: "{primary}.md"
+    exclude: [hefter.11tydata.js]
+    view:
+      fields: [title, rekkefolge]
+      primary: title
+      sort: [rekkefolge, title]
+      default:
+        sort: rekkefolge
+        order: asc
+    fields:
+      - name: title
+        label: Tittel
+        type: string
+        required: true
+      - name: beskrivelse
+        label: Beskrivelse
+        type: text
+        required: true
+        description: Én eller to setninger. Avslutt med punktum.
+      - name: fil
+        label: PDF-fil
+        type: file
+        required: true
+        options:
+          media: filer
+      - name: sider
+        label: Antall sider
+        type: number
+      - name: date
+        label: Dato
+        type: date
+      - name: farge
+        label: Farge på heftet
+        type: select
+        default: "#2b4c9b"
+        options:
+          values:
+            - { value: "#2b4c9b", label: Blå }
+            - { value: "#b23a32", label: Rød }
+            - { value: "#2f6b4f", label: Grønn }
+            - { value: "#3d4250", label: Grå }
+      - name: rekkefolge
+        label: Plassering i lista
+        type: number
+        description: 1 står øverst.
+
+  - name: om
+    label: Om oss
+    type: file
+    path: src/om.md
+    fields:
+      - name: title
+        label: Tittel
+        type: string
+        required: true
+      - name: ingress
+        label: Kort presentasjon (vises også på forsiden)
+        type: text
+        required: true
+      - name: body
+        label: Tekst
+        type: rich-text
+        options:
+          media: bilder
+          switcher: true
+
+  - name: innstillinger
+    label: Innstillinger
+    type: file
+    path: src/_data/innstillinger.json
+    fields:
+      - name: tittel
+        label: Navnet på bloggen
+        type: string
+        required: true
+      - name: beskrivelse
+        label: Beskrivelse (for søkemotorer og deling)
+        type: text
+        required: true
+      - name: intro
+        label: Teksten på omslaget
+        type: text
+        required: true
+      - name: etikett
+        label: Navnelappen på omslaget
+        type: object
+        fields:
+          - name: navn
+            label: Navn
+            type: string
+          - name: fag
+            label: Fag
+            type: string
+          - name: skole
+            label: Skole
+            type: string
