@@ -5,6 +5,6 @@ forfatter: Erling
 kategori: fra-gruppa
 ingress: Test
 lang: nb
-utkast: false
+utkast: true
 ---
 Dette er bare en test
