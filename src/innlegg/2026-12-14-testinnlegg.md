@@ -7,4 +7,4 @@ ingress: Test
 lang: nb
 utkast: false
 ---
-Test
+Dette er bare en test
