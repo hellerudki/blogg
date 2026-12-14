@@ -1,14 +1,17 @@
 ---
-title: "Kan vi stole på KI-detektorer?"
+title: Kan vi stole på KI-detektorer?
 date: 2026-09-27
-forfatter: "Erling"
-kategori: "slik-virker-ki"
-ingress: "Jeg har flere ganger, med selvsikkerhet og bravur, påstått at KI-detektorer ikke virker. «Må jeg spise i meg ordene mine?»"
+forfatter: Erling
+kategori: slik-virker-ki
+ingress: >-
+  Jeg har flere ganger, med selvsikkerhet og bravur, påstått at KI-detektorer
+  ikke virker. «Må jeg spise ordene mine?»
+lang: nb
+utkast: false
 ---
-
 Jeg har flere ganger, med selvsikkerhet og bravur, påstått at KI-detektorer ikke virker. Mitt viktigste argument har vært at en KI-detektor bare er en annen KI-modell som er trent opp til å skille mellom KI-genererte og menneskeskrevne tekster. Alle usikkerheter, unøyaktigheter og hallusineringer som kjennetegner en vanlig språkmodell vil derfor også – i større eller mindre grad – hefte ved KI-detektorene. Fram til nå har KI-detektorene også hatt altfor mange «falske positive». Med andre ord: De har oppgitt at mange menneskeskrevne tekster er KI-genererte.
 
-«Må jeg spise i meg ordene mine?» Det var det jeg tenkte da jeg ble oppmerksom på artikkelen [«Kan NRKs nekrologer skrives av ChatGPT?»](https://www.manifestmedia.no/artikler/blir-nrks-nekrologer-skrevet-av-chatgpt) av Magnus Marsdal hos Manifest Media. Her har journalistene brukt KI-detektoren «Pangram» til å gå gjennom flere av tekstene til NRKs kommentatorer for å prøve å avdekke om de er skrevet av KI. Resultatene tydet på at de fleste journalistene hadde skrevet kommentarene selv – helt uten hjelp av KI, men 14 av 15 tekster skrevet av daværende økonomikommentator Cecilie Langum Becker ble flagget for KI-bruk, og to av dem ble markert som 100 % KI-genererte.
+«Må jeg spise ordene mine?» Det var det jeg tenkte da jeg ble oppmerksom på artikkelen [«Kan NRKs nekrologer skrives av ChatGPT?»](https://www.manifestmedia.no/artikler/blir-nrks-nekrologer-skrevet-av-chatgpt) av Magnus Marsdal hos Manifest Media. Her har journalistene brukt KI-detektoren «Pangram» til å gå gjennom flere av tekstene til NRKs kommentatorer for å prøve å avdekke om de er skrevet av KI. Resultatene tydet på at de fleste journalistene hadde skrevet kommentarene selv – helt uten hjelp av KI, men 14 av 15 tekster skrevet av daværende økonomikommentator Cecilie Langum Becker ble flagget for KI-bruk, og to av dem ble markert som 100 % KI-genererte.
 
 Pangram reklamerer på sine hjemmesider med en treffprosent på 99,66 % for KI-genererte dokumenter og en andel falske positive på bare 0,0041 % i [egne tester](https://www.pangram.com/blog/pangram-4-technical). Er dette for godt til å være sant?
 
